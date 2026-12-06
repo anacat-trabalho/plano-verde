@@ -1,0 +1,15 @@
+{
+  "name": "clientes-gerenciador",
+  "version": "1.0.0",
+  "description": "Sistema de gestão de clientes para consultoria ambiental",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "uuid": "^9.0.1"
+  }
+}

@@ -1,0 +1,37 @@
+<h2>Lista de Clientes</h2>
+
+<% if (clientes && clientes.length) { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Limite Contrato</th>
+        <th>Tipo de Serviço</th>
+        <th>Órgão</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% clientes.forEach(function(cliente) { %>
+        <tr>
+          <td><%= cliente.nome %></td>
+          <td><%= cliente.data_limite_contrato %></td>
+          <td><%= cliente.tipo_servico %></td>
+          <td><%= cliente.orgao_responsavel %></td>
+          <td>
+            <form action="/editar/<%= cliente.id %>" method="GET" style="display:inline;">
+              <button type="submit" class="btn-editar">Editar</button>
+            </form>
+            <form action="/excluir/<%= cliente.id %>" method="POST" style="display:inline;">
+              <button type="submit" class="btn-excluir" onclick="return confirm('Tem certeza?')">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>Nenhum cliente cadastrado ainda.</p>
+<% } %>
+
+<a href="/cadastrar" class="btn-novo">Cadastrar novo cliente</a>

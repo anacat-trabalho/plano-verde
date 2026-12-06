@@ -1,0 +1,38 @@
+<% if (cliente) { %>
+  <h2>Editar Cliente</h2>
+<% } else { %>
+  <h2>Cadastrar Novo Cliente</h2>
+<% } %>
+
+<form action="<%= cliente ? '/editar/' + cliente.id : '/cadastrar' %>" method="POST">
+  <div class="form-group">
+    <label for="nome">Nome da Empresa/Cliente</label>
+    <input type="text" id="nome" name="nome" required value="<%= cliente ? cliente.nome : '' %>" placeholder="Ex: Consultoria Verde Ltda">
+  </div>
+
+  <div class="form-group">
+    <label for="data_limite">Data de Limite do Contrato</label>
+    <input type="date" id="data_limite" name="data_limite_contrato" required value="<%= cliente ? cliente.data_limite_contrato : '' %>">
+  </div>
+
+  <div class="form-group">
+    <label for="tipo_servico">Tipo de Serviço</label>
+    <input type="text" id="tipo_servico" name="tipo_servico" value="<%= cliente ? cliente.tipo_servico : '' %>" placeholder="Ex: Consultoria ambiental">
+  </div>
+
+  <div class="form-group">
+    <label for="orgao_responsavel">Órgão Responsável</label>
+    <input type="text" id="orgao_responsavel" name="orgao_responsavel" value="<%= cliente ? cliente.orgao_responsavel : '' %>" placeholder="Ex: IBAMA">
+  </div>
+
+  <div class="acoes">
+    <% if (cliente) { %>
+      <button type="submit" class="btn-editar">Salvar Alterações</button>
+      <form action="/excluir/<%= cliente.id %>" method="POST" style="display:inline;">
+        <button type="submit" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este cliente?')">Excluir</button>
+      </form>
+    <% } %>
+
+    <button type="submit" class="btn-cancelar">Cancelar</button>
+  </div>
+</form>
